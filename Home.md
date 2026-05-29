@@ -31,7 +31,7 @@ Para el primer hito se consideran los siguientes entregables:
 [https://github.com/mattermost-community/focalboard](https://github.com/mattermost-community/focalboard)
 
 **Fork del grupo:**  
-[https://github.com/MarcoXMarquez/focalboard](https://github.com/MarcoXMarquez/focalboard)
+[https://github.com/LEPISMAS/focalboard](https://github.com/LEPISMAS/focalboard)
 
 ---
 
@@ -41,10 +41,10 @@ Para el primer hito se consideran los siguientes entregables:
 [https://github.com/users/MarcoXMarquez/projects/1](https://github.com/users/MarcoXMarquez/projects/1)
 
 **GitHub Pages:**  
-[https://marcoxmarquez.github.io/focalboard/](https://marcoxmarquez.github.io/focalboard/)
+[https://lepismas.github.io/focalboard/](https://lepismas.github.io/focalboard/)
 
 **Repositorio del grupo:**  
-[https://github.com/MarcoXMarquez/focalboard](https://github.com/MarcoXMarquez/focalboard)
+[https://github.com/LEPISMAS/focalboard](https://github.com/LEPISMAS/focalboard)
 
 ---
 
