@@ -1,119 +1,103 @@
+# Arquitectura técnica del plan de pruebas unitarias
+
 ## 1. Descripción general
 
-El presente documento describe la arquitectura técnica definida para el proceso de pruebas unitarias aplicado al sistema **Focalboard**.
+El presente documento complementa el Plan de Pruebas Unitarias de **Focalboard**, proporcionando una visión técnica sobre la forma en que las pruebas serán estructuradas considerando la arquitectura interna del sistema.
 
-Mientras el plan de pruebas unitarias establece la organización general del proceso, esta sección profundiza en la estructura interna del producto, identificando capas, componentes, herramientas y mecanismos técnicos necesarios para realizar una validación adecuada del software.
+Mientras el plan principal define los objetivos, metodología y herramientas generales, esta sección describe cómo dichas pruebas pueden organizarse técnicamente sobre los diferentes componentes del producto.
 
-Focalboard presenta una arquitectura cliente-servidor compuesta principalmente por:
+Focalboard utiliza una arquitectura cliente-servidor conformada principalmente por:
 
 - Backend desarrollado en **Go**.
-- Frontend desarrollado mediante **React y TypeScript**.
-- Comunicación mediante servicios y API REST.
-- Administración de información mediante modelos internos y persistencia de datos.
+- Frontend construido mediante **React y TypeScript**.
+- Comunicación entre capas mediante servicios internos y API REST.
+- Gestión de información basada en modelos y estructuras de datos.
 
-El diseño técnico busca mantener pruebas:
+La finalidad de esta arquitectura de pruebas es establecer un proceso de validación:
 
-- Independientes.
-- Automatizadas.
-- Reutilizables.
-- Mantenibles durante la evolución del proyecto.
+- Modular.
+- Independiente.
+- Automatizable.
+- Escalable.
+- Fácil de mantener durante la evolución del software.
 
 ---
 
 ## 2. Arquitectura general considerada
 
-El proceso de pruebas se organiza respetando la separación de responsabilidades existente dentro del proyecto.
+El diseño del proceso de pruebas unitarias se basa en la separación de responsabilidades existente dentro de Focalboard.
 
-La estructura general considerada es:
+La estructura considerada se divide principalmente en dos grandes capas:
 
-```text
-Focalboard
+### Backend
 
-├── Backend (Go)
-│
-│   ├── Model
-│   │     └── Entidades principales
-│   │
-│   ├── App
-│   │     └── Lógica de negocio
-│   │
-│   ├── API
-│   │     └── Comunicación cliente-servidor
-│   │
-│   ├── Services
-│   │     └── Servicios internos
-│   │
-│   └── Utils
-│         └── Funciones auxiliares
-│
+Encargado de administrar:
 
-└── Frontend (React + TypeScript)
+- Lógica de negocio.
+- Servicios internos.
+- Procesamiento de información.
+- Gestión de datos.
+- Reglas principales del sistema.
 
-    ├── Components
-    │       └── Elementos visuales
+### Frontend
 
-    ├── Store
-    │       └── Estado global
+Encargado de administrar:
 
-    ├── Views
-    │       └── Pantallas principales
+- Componentes visuales.
+- Interacción del usuario.
+- Representación de información.
+- Gestión del estado de la aplicación.
 
-    └── Utils
-            └── Funciones auxiliares
-```
-
-Esta separación permite definir pruebas enfocadas en unidades específicas sin depender del funcionamiento completo del sistema.
+Esta separación permite definir pruebas unitarias enfocadas en validar unidades específicas sin depender del funcionamiento completo del sistema.
 
 ---
 
 ## 3. Arquitectura técnica Backend
 
-El backend concentra la lógica principal del sistema, por lo que representa una de las áreas más importantes dentro del proceso de pruebas.
+El backend representa la capa encargada de procesar la lógica principal del sistema.
 
-Tecnologías utilizadas:
+Para esta capa se consideran las siguientes herramientas:
 
 - Go Testing Package.
 - Testify.
 - Gomock.
 
+Estas herramientas permiten construir pruebas unitarias automatizadas, utilizar aserciones y simular dependencias externas cuando sea necesario.
+
 ---
 
-## 3.1 Capa de modelos
+### 3.1 Capa de modelos
 
-La capa de modelos contiene las estructuras fundamentales utilizadas por Focalboard.
+La capa de modelos contiene las entidades principales utilizadas por Focalboard.
 
-Su validación está orientada a:
+El objetivo dentro de esta capa es comprobar:
 
-- Correcta creación de entidades.
-- Manipulación de propiedades.
-- Relaciones internas.
-- Transformación de información.
+- Correcta creación de estructuras.
+- Manipulación adecuada de información.
 - Consistencia de datos.
+- Validación de reglas asociadas a entidades.
 
 ---
 
 ### Block
 
-Ubicación considerada:
+Los bloques representan una estructura fundamental dentro de Focalboard, utilizados para construir tableros, tarjetas y diferentes elementos internos del sistema.
 
-```text
-server/model/block_test.go
-```
-
-Los bloques representan una de las entidades principales de Focalboard, utilizadas para construir tableros, tarjetas y elementos internos.
+La validación de este componente permite verificar la correcta administración de identificadores, relaciones y metadatos.
 
 #### TestGenerateBlockIDs
 
 Propósito técnico:
 
-Validar la generación y actualización correcta de identificadores internos utilizados por los bloques.
+Validar el proceso de generación y actualización de identificadores internos utilizados por los bloques.
 
-Aspectos evaluados:
+Aspectos considerados:
 
-- Generación de IDs únicos.
+- Generación de identificadores únicos.
 - Actualización de referencias internas.
-- Relación entre elementos padre e hijo.
+- Relación entre elementos principales y secundarios.
 - Mantenimiento de estructuras relacionadas.
+- Conservación de consistencia entre bloques.
 
 ---
 
@@ -121,136 +105,147 @@ Aspectos evaluados:
 
 Propósito técnico:
 
-Comprobar la actualización correcta de información asociada a modificaciones realizadas sobre un bloque.
+Comprobar la actualización correcta de información relacionada con modificaciones realizadas sobre un bloque.
 
 Aspectos considerados:
 
-- Usuario responsable del cambio.
-- Fecha de modificación.
-- Actualización de metadatos internos.
+- Registro del usuario asociado al cambio.
+- Actualización temporal del elemento.
+- Manejo de metadatos.
+- Conservación de información existente.
 
 ---
 
 ### Card
 
-Ubicación considerada:
+Las tarjetas representan la unidad principal de trabajo dentro de Focalboard, almacenando información, tareas y propiedades configurables.
 
-```text
-server/model/card_test.go
-```
-
-Las tarjetas representan unidades principales de información dentro de los tableros.
+La validación de este componente busca asegurar la correcta administración de datos relacionados con una tarjeta.
 
 #### TestCardCreation
 
-Valida la creación estructural de tarjetas dentro del sistema.
+Propósito técnico:
 
-Considera:
+Validar el proceso de creación de tarjetas.
 
-- Inicialización de datos.
-- Valores predeterminados.
-- Relaciones internas.
+Aspectos considerados:
+
+- Inicialización correcta de información.
+- Manejo de valores iniciales.
+- Asociación con estructuras correspondientes.
+- Consistencia de datos creados.
 
 ---
 
 #### TestCardProperties
 
-Evalúa la administración de propiedades dinámicas asociadas a tarjetas.
+Propósito técnico:
 
-Considera:
+Evaluar la administración de propiedades dinámicas pertenecientes a una tarjeta.
 
-- Campos personalizados.
-- Actualización de valores.
+Aspectos considerados:
+
+- Actualización de propiedades.
+- Modificación de campos personalizados.
 - Transformación de información.
+- Manejo de diferentes tipos de valores.
 
 ---
 
 #### TestCardValidation
 
-Verifica reglas relacionadas con la consistencia de información almacenada.
+Propósito técnico:
+
+Verificar la consistencia de la información asociada a tarjetas.
+
+Aspectos considerados:
+
+- Validación de datos requeridos.
+- Manejo de estructuras internas.
+- Control ante información incorrecta.
 
 ---
 
-## 3.2 Capa de aplicación
+## 4. Capa de aplicación Backend
 
-La capa de aplicación contiene la lógica principal que coordina las operaciones del usuario.
+La capa de aplicación contiene la lógica principal encargada de coordinar las operaciones realizadas dentro del sistema.
 
-Ubicación:
-
-```text
-server/app/
-```
+Aquí se consideran los componentes con mayor relación con las funcionalidades principales del producto.
 
 ---
 
 ### Gestión de tableros
 
-Archivo:
-
-```text
-boards_test.go
-```
+Los tableros representan una de las funcionalidades centrales de Focalboard, ya que permiten organizar proyectos y agrupar información.
 
 #### TestCreateBoard
 
-Objetivo:
+Propósito técnico:
 
-Validar el proceso interno relacionado con la creación de tableros.
+Validar el comportamiento asociado al proceso de creación de tableros.
 
-Aspectos técnicos:
+Aspectos considerados:
 
 - Inicialización del tablero.
 - Configuración inicial.
-- Asociación con usuarios.
-- Creación de estructuras requeridas.
+- Asociación de información necesaria.
+- Generación correcta de estructuras internas.
 
 ---
 
 #### TestUpdateBoard
 
-Evalúa operaciones relacionadas con modificaciones realizadas sobre tableros existentes.
+Propósito técnico:
+
+Evaluar operaciones relacionadas con modificaciones realizadas sobre tableros existentes.
+
+Aspectos considerados:
+
+- Actualización correcta de información.
+- Conservación de datos previos.
+- Manejo adecuado de cambios.
 
 ---
 
 #### TestDeleteBoard
 
-Evalúa el comportamiento asociado a la eliminación de tableros y elementos relacionados.
+Propósito técnico:
+
+Validar operaciones relacionadas con la eliminación de tableros.
+
+Aspectos considerados:
+
+- Eliminación controlada.
+- Actualización de relaciones internas.
+- Mantenimiento de consistencia.
 
 ---
 
 ### Gestión de bloques
 
-Archivo:
-
-```text
-blocks_test.go
-```
+La gestión de bloques controla las operaciones relacionadas con la estructura principal utilizada por Focalboard.
 
 #### TestGetBlocks
 
-Evalúa la recuperación de información relacionada con bloques.
+Evalúa la recuperación correcta de información relacionada con bloques.
 
 #### TestInsertBlocks
 
-Comprueba la inserción y registro de nuevos bloques.
+Evalúa la creación y almacenamiento de nuevos bloques.
 
 #### TestPatchBlocks
 
-Valida modificaciones parciales aplicadas sobre estructuras existentes.
+Valida modificaciones parciales aplicadas sobre información existente.
 
 #### TestDeleteBlocks
 
-Evalúa operaciones de eliminación y actualización de dependencias.
+Evalúa la eliminación controlada de bloques y actualización de relaciones.
 
 ---
 
 ### Gestión de archivos
 
-Archivo:
-
-```text
-files_test.go
-```
+La gestión de archivos administra recursos asociados a tarjetas y tableros.
 
 Pruebas consideradas:
 
@@ -259,19 +254,18 @@ Pruebas consideradas:
 - TestCopyCardFiles.
 - TestDeleteFile.
 
-Objetivo técnico:
+Aspectos considerados:
 
-Validar operaciones asociadas al manejo de archivos utilizados dentro de tarjetas y tableros.
+- Administración de archivos adjuntos.
+- Recuperación de recursos.
+- Eliminación controlada.
+- Manejo correcto de información asociada.
 
 ---
 
 ### Autenticación y permisos
 
-Archivo:
-
-```text
-auth_test.go
-```
+Este componente permite controlar el acceso y las acciones disponibles dentro del sistema.
 
 Pruebas consideradas:
 
@@ -280,187 +274,11 @@ Pruebas consideradas:
 - TestSessionManagement.
 - TestPermissionChecks.
 
-Aspectos evaluados:
+Aspectos considerados:
 
 - Validación de identidad.
 - Administración de sesiones.
 - Control de permisos.
-- Restricción de operaciones.
+- Restricción de operaciones no autorizadas.
 
 ---
-
-# 4. Arquitectura técnica Frontend
-
-El frontend representa la capa de interacción directa con el usuario.
-
-Tecnologías consideradas:
-
-- Jest.
-- React Testing Library.
-- jsdom.
-
----
-
-## 4.1 Componentes React
-
-La validación se orienta a comprobar el comportamiento independiente de componentes.
-
----
-
-### Vista Kanban
-
-Componentes:
-
-- Kanban.
-- KanbanCard.
-- KanbanColumn.
-
-Aspectos considerados:
-
-- Renderizado correcto.
-- Organización de columnas.
-- Representación de tarjetas.
-- Cambios visuales ante actualización de datos.
-
----
-
-### Vista Tabla
-
-Componentes:
-
-- Table.
-- TableRow.
-- TableHeader.
-- TableCalculations.
-
-Aspectos considerados:
-
-- Presentación estructurada.
-- Ordenamiento.
-- Representación de información.
-
----
-
-### Detalle de tarjeta
-
-Componentes:
-
-- CardDetail.
-- CardDetailContents.
-- CardDetailProperties.
-- CommentsList.
-
-Objetivo:
-
-Verificar la correcta visualización y manipulación de información perteneciente a una tarjeta.
-
----
-
-## 4.2 Gestión del estado
-
-El manejo del estado permite sincronizar la información utilizada por los componentes.
-
-Aspectos considerados:
-
-- Actualización del estado.
-- Transformación de datos.
-- Comunicación entre componentes.
-- Separación entre lógica y presentación.
-
----
-
-# 5. Pruebas de integración consideradas
-
-Además de las pruebas unitarias, se considera una futura validación de integración entre componentes principales.
-
-Áreas consideradas:
-
-## Integración Backend
-
-- Comunicación API - Servicios.
-- Servicios - Modelos.
-- Gestión de persistencia.
-
-## Integración Frontend
-
-- Componentes y estado.
-- Eventos de usuario.
-- Actualización de vistas.
-
-Estas pruebas permiten validar la colaboración entre diferentes unidades del sistema.
-
----
-
-# 6. Estrategia de datos de prueba
-
-## Backend
-
-Se considera utilizar:
-
-- Test factories.
-- Datos simulados.
-- Mock de dependencias.
-- Configuraciones reutilizables.
-
-## Frontend
-
-Se considera utilizar:
-
-- Mock Store.
-- Mock DOM.
-- Datos representativos.
-- Simulación de interacción del usuario.
-
----
-
-# 7. Objetivos de cobertura
-
-La cobertura será utilizada como referencia para analizar el alcance del proceso de pruebas.
-
-| Área | Cobertura objetivo |
-|---|---|
-| Modelos Backend | 90%+ |
-| Lógica Backend | 85%+ |
-| Servicios Backend | 85%+ |
-| Componentes React | 80%+ |
-| Utilidades Frontend | 90%+ |
-| Estado de aplicación | 85%+ |
-
-La cobertura será interpretada junto con la calidad de las pruebas implementadas.
-
----
-
-# 8. Métricas técnicas consideradas
-
-Para evaluar la evolución del proceso se consideran métricas como:
-
-- Porcentaje de cobertura alcanzada.
-- Cantidad de módulos validados.
-- Tiempo de ejecución.
-- Fallos detectados.
-- Estabilidad después de cambios.
-- Mantenimiento requerido.
-
----
-
-# 9. Mantenimiento del proceso
-
-Las pruebas deberán evolucionar junto con el sistema.
-
-Actividades consideradas:
-
-- Actualización ante cambios funcionales.
-- Eliminación de pruebas obsoletas.
-- Refactorización de pruebas existentes.
-- Reutilización de componentes auxiliares.
-- Documentación continua.
-
----
-
-# 10. Conclusión
-
-La arquitectura técnica definida permite adaptar el proceso de pruebas unitarias a la estructura real de Focalboard.
-
-La división entre backend y frontend facilita organizar las pruebas según responsabilidades, utilizando herramientas especializadas para cada tecnología.
-
-Este enfoque permite construir un proceso de aseguramiento de calidad escalable, mantenible y alineado con la evolución del producto.
