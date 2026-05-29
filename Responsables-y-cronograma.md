@@ -12,11 +12,11 @@ La asignación de responsabilidades permite establecer una estructura de trabajo
 
 | Rol | Responsabilidad |
 |------|------|
-| Responsable de Calidad (QA) | Coordinar la planificación de las pruebas unitarias y supervisar la documentación asociada. |
-| Desarrollador Backend | Analizar los módulos del servidor e identificar componentes relevantes para las pruebas unitarias. |
-| Desarrollador Frontend | Analizar los componentes de la interfaz de usuario y participar en la planificación de pruebas del cliente. |
-| Responsable de Documentación | Mantener actualizada la Wiki del proyecto y registrar los avances relacionados con el plan de pruebas. |
-| Integrador del Proyecto | Verificar la coherencia entre la documentación, el repositorio y las actividades planificadas. |
+| Responsable de Calidad (QA) - Ricardo| Coordinar la planificación de las pruebas unitarias y supervisar la documentación asociada. |
+| Desarrollador Backend - Daniel - Jeferson | Analizar los módulos del servidor e identificar componentes relevantes para las pruebas unitarias. |
+| Desarrollador Frontend - Gabriela| Analizar los componentes de la interfaz de usuario y participar en la planificación de pruebas del cliente. |
+| Responsable de Documentación - Sebastian| Mantener actualizada la Wiki del proyecto y registrar los avances relacionados con el plan de pruebas. |
+| Integrador del Proyecto - Marco| Verificar la coherencia entre la documentación, el repositorio y las actividades planificadas. |
 
 > La asignación específica de integrantes podrá actualizarse según la organización interna del equipo.
 
@@ -29,10 +29,7 @@ Las actividades relacionadas con las pruebas unitarias serán desarrolladas de f
 | Sprint | Actividad principal |
 |----------|----------|
 | Sprint 1 | Investigación del sistema, análisis del repositorio y elaboración del plan de pruebas unitarias. |
-| Sprint 2 | Identificación detallada de componentes y preparación del entorno de pruebas. |
-| Sprint 3 | Implementación inicial de pruebas unitarias sobre módulos prioritarios. |
-| Sprint 4 | Ampliación de pruebas unitarias y revisión de resultados obtenidos. |
-| Sprint 5 | Consolidación de evidencias, documentación final y mejora continua del proceso de pruebas. |
+
 
 ---
 
