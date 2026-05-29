@@ -2,27 +2,31 @@
 
 ## 1. Introducción
 
-El presente documento establece la planificación estratégica para la ejecución de pruebas unitarias en el sistema **Focalboard**, un gestor de tareas de código abierto basado en una arquitectura cliente-servidor. La finalidad principal de este plan es evaluar los componentes específicos del sistema mediante pruebas aisladas que validen el correcto funcionamiento de la lógica de negocio, garantizando la estabilidad del código base y la mitigación temprana de regresiones tanto en el backend (Go) como en el frontend (React con TypeScript).
+El presente documento establece la planificación estratégica para la ejecución de pruebas unitarias en el sistema Focalboard, un gestor de tareas de código abierto basado en una arquitectura cliente-servidor. La finalidad principal de este plan es evaluar los componentes específicos del sistema mediante pruebas aisladas que validen el correcto funcionamiento de la lógica de negocio, garantizando la estabilidad del código base y la mitigación temprana de regresiones tanto en el backend desarrollado en Go como en el frontend desarrollado en React con TypeScript.
 
-La organización de los módulos seleccionados abarca desde la capa de la API REST del servidor y la lógica de aplicación central, hasta los componentes gráficos de la interfaz de usuario responsables de la gestión de tableros, tarjetas y flujos de trabajo locales. Las pruebas se ejecutarán utilizando el framework nativo de Go para el servidor y el entorno de Jest/jsdom para la aplicación web.
+La organización de los módulos seleccionados abarca desde la capa de la API REST del servidor y la lógica de aplicación central, hasta los componentes gráficos de la interfaz de usuario responsables de la gestión de tableros, tarjetas y flujos de trabajo locales. Las pruebas se ejecutarán utilizando el framework nativo de Go para el servidor y el entorno de Jest con jsdom para la aplicación web.
 
-Este plan corresponde formalmente al **Hito 1 del proyecto**, enfocándose de manera exclusiva en la planificación, el diseño estratégico de los casos de prueba, la delimitación de criterios de ingeniería y la estructuración del entorno técnico que soportará el sustento del trabajo del equipo de control de calidad (QA).
+Este plan corresponde formalmente al Hito 1 del proyecto y se enfoca exclusivamente en la planificación, el diseño estratégico de los casos de prueba, la delimitación de criterios de ingeniería y la estructuración del entorno técnico que soportará el trabajo del equipo de control de calidad.
 
 ---
 
 ## 2. Objetivo General
 
-Documentar, estructurar y delimitar el plan de pruebas unitarias para el repositorio de Focalboard, estableciendo un marco metodológico e instruccional que permita validar el correcto funcionamiento y la estabilidad del software en sus módulos críticos, asegurando un umbral mínimo de cobertura de código y la correcta simulación de dependencias a través de componentes mock.
+Documentar, estructurar y delimitar el plan de pruebas unitarias para el repositorio de Focalboard, estableciendo un marco metodológico que permita validar el correcto funcionamiento y la estabilidad del software en sus módulos críticos, asegurando un umbral mínimo de cobertura de código y la correcta simulación de dependencias mediante componentes mock.
 
 ---
 
 ## 3. Objetivos Específicos
 
-- **Aislar y clasificar los módulos candidatos:** Identificar los componentes de mayor complejidad lógica y criticidad en Focalboard (tales como controladores de API, manejo de membresías, renderizado del panel central y filtros de vistas).
-- **Definir el ecosistema tecnológico de pruebas:** Establecer las herramientas, frameworks, librerías de aserciones y utilidades de simulación (*mocking*) adecuadas para entornos Go y React/TypeScript.
-- **Establecer métricas de aceptación de ingeniería:** Fijar condiciones estrictas de entrada y salida para el proceso de testing, incluyendo un estándar mínimo del 80% de cobertura (*code coverage*) en archivos seleccionados.
-- **Secuenciar el flujo cronológico de ejecución:** Organizar los casos de prueba de manera lógica, priorizando los servicios base del backend antes de los componentes interactivos de la interfaz de usuario.
-- **Estructurar el repositorio de evidencias:** Definir el mecanismo de recolección de logs, reportes automatizados y trazas del detector de condiciones de carrera (*race detector*) para auditar el avance del Sprint.
+- Identificar los componentes de mayor complejidad lógica y criticidad en Focalboard, incluyendo controladores de API, manejo de membresías, renderizado del panel central y filtros de vistas.
+
+- Establecer las herramientas, frameworks, librerías de aserciones y utilidades de simulación adecuadas para entornos Go y React con TypeScript.
+
+- Definir criterios estrictos de entrada y salida para el proceso de testing, incluyendo una cobertura mínima del 80 % en los archivos seleccionados.
+
+- Organizar el flujo de ejecución de pruebas priorizando los servicios principales del backend antes de los componentes interactivos del frontend.
+
+- Definir el mecanismo de recolección de logs, reportes automatizados y trazas del detector de condiciones de carrera para auditar el avance del proyecto.
 
 ---
 
@@ -32,31 +36,32 @@ El plan se enfoca estrictamente en la validación aislada de funciones, métodos
 
 ### 4.1 Componentes Incluidos en el Alcance
 
-| Capa del Sistema | Módulo / Componente Candidato | Archivos / Rutas de Referencia | Descripción del Alcance de la Prueba |
+| Capa del Sistema | Módulo o Componente | Archivo o Ruta | Descripción del Alcance |
 | :--- | :--- | :--- | :--- |
-| **Backend (Go)** | Capa de API REST (`api.API`) | `server/api/api.go` | Validación de enrutamiento de llamadas, control de formatos de petición/respuesta y códigos de estado HTTP para usuarios, categorías y búsqueda. |
-| **Backend (Go)** | Lógica Central (`app.App`) | `server/app/app.go` | Pruebas unitarias sobre la orquestación y manipulación de bloques de datos y configuraciones centrales del espacio de trabajo. |
-| **Backend (Go)** | Operaciones de Archivos | `server/files_test.go` | Verificación de funciones de lectura/escritura (`GetFileReader`, `SaveFile`) usando dobles de prueba para la interfaz `FileBackend`. |
-| **Backend (Go)** | Miembros de Tablero | `server/boards_test.go` | Validación del método `AddMemberToBoard`, control de lógica de permisos, herencia de accesos y asignación de roles. |
-| **Frontend (TSX)** | Componente `Workspace` | `webapp/src/workspace.tsx` | Verificación del ciclo de vida y la carga inicial coordinada de tableros, vistas y propiedades del espacio de trabajo. |
-| **Frontend (TSX)** | Componente `ViewHeader` | `webapp/src/viewHeader.tsx` | Prueba de la lógica condicional que controla los filtros acumulativos, el ordenamiento dinámico y los agrupamientos según la vista activa. |
-| **Frontend (TSX)** | Componente `CenterPanel` | `centerPanel.test.tsx` | Pruebas de renderizado de tarjetas e interacciones utilizando contenedores simulados (`DndProvider` e `IntlProvider`). |
-| **Frontend (TSX)** | Componente `CardDetail` | `cardDetail.test.tsx` | Validación del estado interno del diálogo, flujo de comentarios, visualización de atributos personalizados y asincronía. |
+| Backend (Go) | API REST (`api.API`) | `server/api/api.go` | Validación de enrutamiento de llamadas, control de formatos de petición y códigos de estado HTTP. |
+| Backend (Go) | Lógica Central (`app.App`) | `server/app/app.go` | Verificación de la orquestación y manipulación de datos centrales del sistema. |
+| Backend (Go) | Operaciones de Archivos | `server/files_test.go` | Pruebas de lectura y escritura utilizando dobles de prueba sobre `FileBackend`. |
+| Backend (Go) | Miembros de Tablero | `server/boards_test.go` | Validación de permisos, accesos y asignación de roles mediante `AddMemberToBoard`. |
+| Frontend (TSX) | Workspace | `webapp/src/workspace.tsx` | Verificación de la carga inicial de tableros, vistas y propiedades. |
+| Frontend (TSX) | ViewHeader | `webapp/src/viewHeader.tsx` | Validación de filtros, ordenamientos y agrupamientos dinámicos. |
+| Frontend (TSX) | CenterPanel | `centerPanel.test.tsx` | Renderizado de tarjetas e interacciones mediante contenedores simulados. |
+| Frontend (TSX) | CardDetail | `cardDetail.test.tsx` | Validación del flujo de comentarios, atributos personalizados y asincronía. |
 
 ### 4.2 Componentes Excluidos del Alcance
 
-> ⚠️ **Nota de exclusión:** Todo elemento que requiera comunicación viva o infraestructura real queda fuera de este plan unitario y se delega a fases posteriores (Pruebas de Integración y End-to-End con Cypress).
+Los siguientes elementos no forman parte del alcance de este plan debido a que requieren integración con infraestructura real o corresponden a fases posteriores del proyecto:
 
-- **Sincronización en tiempo real:** Eventos distribuidos a través de WebSockets (`ws.Server` y `WSClient`).
-- **Persistencia física en BD:** Conexiones directas o transacciones reales sobre motores PostgreSQL, MySQL o instancias en producción de SQLite (se reemplazan con abstracciones sobre la interfaz `store.Store`).
-- **Pruebas de interfaz de extremo a extremo (E2E):** Flujos de navegación realistas integrando cliente y servidor en un navegador vivo.
-- **Pruebas no funcionales:** Evaluación de rendimiento bajo estrés, pruebas de carga concurrente, compatibilidad física entre navegadores (*cross-browser*) y análisis avanzados de vulnerabilidades de seguridad en la infraestructura de red.
+- Sincronización en tiempo real mediante WebSockets.
+- Persistencia física sobre motores PostgreSQL, MySQL o SQLite en producción.
+- Pruebas End-to-End integrando cliente y servidor en un navegador real.
+- Evaluaciones de rendimiento, pruebas de carga y pruebas de seguridad de infraestructura.
+- Compatibilidad avanzada entre navegadores.
 
 ---
 
 ## 5. Estrategia y Entorno Tecnológico
 
-Las pruebas se ejecutarán de forma automatizada mediante scripts definidos en el entorno de desarrollo del repositorio forkeado.
+Las pruebas se ejecutarán de manera automatizada utilizando scripts definidos dentro del entorno de desarrollo del repositorio forkeado.
 
 ### 5.1 Ecosistema de Herramientas de Testing
 
@@ -64,53 +69,59 @@ Las pruebas se ejecutarán de forma automatizada mediante scripts definidos en e
 [Entorno de Pruebas Unitarias de Focalboard]
 
 ├── Backend (Go)
-│   ├── Framework: Native 'testing' package
-│   ├── Aserciones: Testify (assert/require)
+│   ├── Framework: Native testing package
+│   ├── Aserciones: Testify
 │   └── Mocks: Gomock / Mock de store.Store
 │
 └── Frontend (React / TypeScript)
-    ├── Framework Runner: Jest + @swc/jest (Transpilación)
-    ├── Entorno: jsdom (DOM Virtual)
-    └── Utilidades: @testing-library/react & redux-mock-store
+    ├── Framework Runner: Jest + @swc/jest
+    ├── Entorno: jsdom
+    └── Utilidades: @testing-library/react y redux-mock-store
 ```
 
 ### 5.2 Comandos de Ejecución Técnica
 
-#### Ejecución en Backend
+#### Ejecución de pruebas en Backend
 
 ```bash
 make server-test
 ```
 
-> **Nota:** Internamente invoca `go test` utilizando las banderas `-race` (detector de condiciones de carrera) y `-coverprofile` (recolección de cobertura).
+Este comando ejecuta las pruebas unitarias del backend utilizando `go test`, incluyendo las banderas `-race` para detección de condiciones de carrera y `-coverprofile` para generación de cobertura.
 
-#### Ejecución en Frontend
+#### Ejecución de pruebas en Frontend
 
 ```bash
 make webapp-test
 ```
 
-> **Nota:** Ejecuta el suite de pruebas configurado en Jest dentro de la carpeta `webapp/`, generando reportes basados en la configuración de `collectCoverage` en el `package.json`.
+Este comando ejecuta la suite de pruebas configurada en Jest dentro de la carpeta `webapp`, generando reportes automáticos de cobertura.
 
 ---
 
 ## 6. Criterios de Ingeniería de Software
 
-Para garantizar que el proceso de pruebas mantenga un estándar de calidad riguroso y auditable, se definen los siguientes criterios mínimos de aceptación.
+Con el objetivo de garantizar un proceso de pruebas consistente, verificable y auditable, se establecen los siguientes criterios mínimos.
 
 ### 6.1 Criterios de Entrada
 
-1. **Entorno listo:** Estación de trabajo configurada con las versiones requeridas de Go 1.x, Node.js y npm.
-2. **Resolución de dependencias:** Descarga limpia de paquetes mediante `go mod download` para el servidor y ejecución exitosa de `make prebuild` seguido de `npm install` para la aplicación web.
-3. **Aislamiento de variables:** Configuración del entorno de pruebas del servidor mediante la variable `FOCALBOARD_UNIT_TESTING=1`.
-4. **Compilación limpia:** El código fuente del proyecto debe compilar completamente sin errores sintácticos ni de tipado antes de ejecutar las pruebas.
+1. El entorno de desarrollo debe contar con las versiones requeridas de Go, Node.js y npm.
+
+2. Las dependencias del proyecto deben descargarse correctamente mediante `go mod download`, `make prebuild` y `npm install`.
+
+3. El entorno de pruebas debe configurarse mediante la variable `FOCALBOARD_UNIT_TESTING=1`.
+
+4. El proyecto debe compilar completamente sin errores sintácticos ni problemas de tipado antes de ejecutar las pruebas.
 
 ### 6.2 Criterios de Salida
 
-1. **Cero fallos absolutos:** El 100% de los casos de prueba implementados en `make server-test` y `make webapp-test` deben finalizar con estado exitoso (*PASSED*).
-2. **Cobertura mínima requerida:** Los módulos catalogados como críticos deben alcanzar una cobertura mínima del **80%** de líneas de código.
-3. **Higiene del código fuente:** Validación de estándares de estilo completada exitosamente mediante `npm run check` y `make server-lint`.
-4. **Trazabilidad de reportes:** Los archivos de cobertura deben almacenarse correctamente para su posterior auditoría en el hito correspondiente.
+1. Todas las pruebas unitarias deben finalizar exitosamente sin fallos.
+
+2. Los módulos críticos definidos en el alcance deben alcanzar una cobertura mínima del 80 %.
+
+3. Las validaciones de calidad y estilo deben ejecutarse correctamente mediante `npm run check` y `make server-lint`.
+
+4. Los reportes de cobertura y evidencias generadas deben almacenarse correctamente para futuras auditorías.
 
 ---
 
