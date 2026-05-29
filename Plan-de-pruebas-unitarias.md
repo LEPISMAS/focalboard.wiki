@@ -52,22 +52,21 @@ El plan se enfoca estrictamente en la validación aislada de funciones, métodos
 
 Las pruebas se ejecutarán de forma automatizada mediante scripts definidos en el entorno de desarrollo del repositorio forkeado.
 
-```markdown
-# Plan de Pruebas Unitarias
+### Plan de Pruebas Unitarias
 
-## 1. Introducción
+#### 1. Introducción
 El presente documento establece la planificación estratégica para la ejecución de pruebas unitarias en el sistema **Focalboard**, un gestor de tareas de código abierto basado en una arquitectura cliente-servidor. La finalidad principal de este plan es evaluar los componentes específicos del sistema mediante pruebas aisladas que validen el correcto funcionamiento de la lógica de negocio, garantizando la estabilidad del código base y la mitigación temprana de regresiones tanto en el backend (Go) como en el frontend (React con TypeScript).
 
 La organización de los módulos seleccionados abarca desde la capa de la API REST del servidor y la lógica de aplicación central, hasta los componentes gráficos de la interfaz de usuario responsables de la gestión de tableros, tarjetas y flujos de trabajo locales. Las pruebas se ejecutarán utilizando el framework nativo de Go para el servidor y el entorno de Jest/jsdom para la aplicación web. Este plan corresponde formalmente al **Hito 1 del proyecto**, enfocándose de manera exclusiva en la planificación, el diseño estratégico de los casos de prueba, la delimitación de criterios de ingeniería y la estructuración del entorno técnico que soportará el sustento del trabajo del equipo de control de calidad (QA).
 
 ---
 
-## 2. Objetivo General
+#### 2. Objetivo General
 Documentar, estructurar y delimitar el plan de pruebas unitarias para el repositorio de Focalboard, estableciendo un marco metodológico e instruccional que permita validar el correcto funcionamiento y la estabilidad del software en sus módulos críticos, asegurando un umbral mínimo de cobertura de código y la correcta simulación de dependencias a través de componentes mock.
 
 ---
 
-## 3. Objetivos Específicos
+#### 3. Objetivos Específicos
 * **Aislar y clasificar los módulos candidatos:** Identificar los componentes de mayor complejidad lógica y criticidad en Focalboard (tales como controladores de API, manejo de membresías, renderizado del panel central y filtros de vistas).
 * **Definir el ecosistema tecnológico de pruebas:** Establecer las herramientas, frameworks, librerías de aserciones y utilidades de simulación (*mocking*) adecuadas para entornos Go y React/TypeScript.
 * **Establecer métricas de aceptación de ingeniería:** Fijar condiciones estrictas de entrada y salida para el proceso de testing, incluyendo un estándar mínimo del 80% de cobertura (*code coverage*) en archivos seleccionados.
@@ -76,11 +75,11 @@ Documentar, estructurar y delimitar el plan de pruebas unitarias para el reposit
 
 ---
 
-## 4. Alcance General
+#### 4. Alcance General
 
 El plan se enfoca estrictamente en la validación aislada de funciones, métodos y componentes individuales, abstrayendo cualquier interacción externa real mediante dobles de prueba.
 
-### 4.1 Componentes Incluidos en el Alcance
+##### 4.1 Componentes Incluidos en el Alcance
 
 | Capa del Sistema | Módulo / Componente Candidato | Archivos / Rutas de Referencia | Descripción del Alcance de la Prueba |
 | :--- | :--- | :--- | :--- |
@@ -93,7 +92,7 @@ El plan se enfoca estrictamente en la validación aislada de funciones, métodos
 | **Frontend (TSX)**| Componente `CenterPanel` | `centerPanel.test.tsx` | Pruebas de renderizado de tarjetas e interacciones utilizando contenedores simulados (`DndProvider` e `IntlProvider`). |
 | **Frontend (TSX)**| Componente `CardDetail` | `cardDetail.test.tsx` | Validación del estado interno del diálogo, flujo de comentarios, visualización de atributos personalizados y asincronía. |
 
-### 4.2 Componentes Excluidos del Alcance
+##### 4.2 Componentes Excluidos del Alcance
 > ⚠️ **Nota de exclusión:** Todo elemento que requiera comunicación viva o infraestructura real queda fuera de este plan unitario y se delega a fases posteriores (Pruebas de Integración y End-to-End con Cypress).
 
 * **Sincronización en tiempo real:** Eventos distribuidos a través de WebSockets (`ws.Server` y `WSClient`).
@@ -103,14 +102,14 @@ El plan se enfoca estrictamente en la validación aislada de funciones, métodos
 
 ---
 
-## 5. Estrategia y Entorno Tecnológico
+##### 5. Estrategia y Entorno Tecnológico
 
 Las pruebas se ejecutarán de forma automatizada mediante scripts definidos en el entorno de desarrollo del repositorio forkeado.
 
 ### 5.1 Ecosistema de Herramientas de Testing
 
 
-```
+
 
 [Entorno de Pruebas Unitarias de Focalboard]
 ├── Backend (Go)
