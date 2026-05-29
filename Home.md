@@ -57,7 +57,6 @@ Para el primer hito se consideran los siguientes entregables:
 - [Estrategia de pruebas unitarias](Estrategia-de-pruebas-unitarias)
 - [Responsables y cronograma](Responsables-y-cronograma)
 - [Riesgos y consideraciones](Riesgos-y-consideraciones)
-- [Evidencias del Hito 1](Evidencias-del-Hito-1)
 
 ---
 
