@@ -48,6 +48,7 @@ Para el primer hito se consideran los siguientes entregables:
 
 **Wiki de Análisis con IA (Devin, DeepWiki):**  
 [https://app.devin.ai/org/marcoxmarquez/focalboard](https://app.devin.ai/org/marcoxmarquez/wiki/MarcoXMarquez/focalboard?branch=main#1)
+
 [https://deepwiki.com/MarcoXMarquez/focalboard](https://deepwiki.com/MarcoXMarquez/focalboard)
 
 ---
