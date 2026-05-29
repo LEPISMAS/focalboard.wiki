@@ -38,7 +38,7 @@ Para el primer hito se consideran los siguientes entregables:
 ## Enlaces importantes
 
 **GitHub Project:**  
-[https://github.com/users/MarcoXMarquez/projects/1](https://github.com/users/MarcoXMarquez/projects/1)
+[https://github.com/users/MarcoXMarquez/projects/1](https://github.com/users/MarcoXMarquez/projects/1/views/2?groupedBy%5BcolumnId%5D=Status)
 
 **GitHub Pages:**  
 [https://lepismas.github.io/focalboard/](https://lepismas.github.io/focalboard/)
