@@ -28,23 +28,22 @@ Para el primer hito se consideran los siguientes entregables:
 ## Repositorios del proyecto
 
 **Repositorio original:**  
-[PEGAR REPOSITORIO ORIGINAL DE FOCALBOARD]
+[(https://github.com/mattermost-community/focalboard)]
 
 **Fork del grupo:**  
-[PEGAR REPOSITORIO DEL GRUPO]
-
+[(https://github.com/MarcoXMarquez/focalboard)]
 ---
 
 ## Enlaces importantes
 
 **GitHub Project:**  
-[PEGAR ENLACE]
+[(https://github.com/users/MarcoXMarquez/projects/1)]
 
 **GitHub Pages:**  
-[PEGAR ENLACE]
+[(https://marcoxmarquez.github.io/focalboard/)]
 
 **Repositorio del grupo:**  
-[PEGAR ENLACE]
+[(https://github.com/MarcoXMarquez/focalboard)]
 
 ---
 
