@@ -45,6 +45,7 @@ Para el primer hito se consideran los siguientes entregables:
 
 **Repositorio del grupo:**  
 [https://github.com/LEPISMAS/focalboard](https://github.com/LEPISMAS/focalboard)
+
 **Wiki de Análisis con IA (Devin):**  
 [https://app.devin.ai/org/marcoxmarquez/focalboard](https://app.devin.ai/org/marcoxmarquez/wiki/MarcoXMarquez/focalboard?branch=main#1)
 
