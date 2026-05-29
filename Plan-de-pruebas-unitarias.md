@@ -1,14 +1,18 @@
 # Plan de Pruebas Unitarias para Focalboard
 
-## 1. Visión General
+## 1. Visión general
 
-El presente documento define el plan de pruebas unitarias para el proyecto **Focalboard**, una plataforma de gestión colaborativa de proyectos basada en tableros, tarjetas y espacios de trabajo.
+El presente documento define el plan de pruebas unitarias aplicado al sistema **Focalboard**, una plataforma colaborativa orientada a la gestión de proyectos mediante tableros, tarjetas y espacios de trabajo.
 
-Focalboard cuenta con una arquitectura cliente-servidor compuesta principalmente por un backend desarrollado en **Go** y un frontend construido mediante **React y TypeScript**.
+El propósito del plan es establecer la estrategia, metodología, herramientas y entorno necesario para realizar un proceso organizado de validación unitaria sobre los componentes principales del sistema.
 
-La planificación de pruebas unitarias tiene como finalidad establecer una estrategia organizada para validar componentes individuales del sistema, verificando su comportamiento de manera aislada y reduciendo la aparición de defectos durante las siguientes etapas del desarrollo.
+Focalboard posee una arquitectura cliente-servidor conformada principalmente por:
 
-Este documento corresponde al **Primer Hito del proyecto**, por lo cual está orientado a la planificación del proceso de pruebas, definición metodológica y selección de herramientas.
+- Backend desarrollado en **Go**.
+- Frontend desarrollado con **React y TypeScript**.
+- Comunicación mediante servicios internos y API REST.
+
+Debido a esta arquitectura, las pruebas unitarias serán planificadas considerando la separación entre componentes backend y frontend, manteniendo independencia entre las unidades evaluadas.
 
 ---
 
@@ -16,273 +20,272 @@ Este documento corresponde al **Primer Hito del proyecto**, por lo cual está or
 
 ### Objetivo general
 
-Establecer un plan estructurado de pruebas unitarias para Focalboard que permita definir la metodología, herramientas y organización necesarias para validar los componentes principales del sistema.
+Definir un plan estructurado de pruebas unitarias para Focalboard que permita establecer la metodología, herramientas, estrategia y ambiente necesario para validar unidades individuales del sistema, contribuyendo a mejorar la calidad y mantenibilidad del software.
 
 ---
 
 ### Objetivos específicos
 
-- Analizar la arquitectura del sistema para identificar los componentes relevantes dentro del proceso de pruebas unitarias.
-
-- Definir una estrategia de pruebas adecuada para una aplicación basada en backend y frontend independientes.
-
+- Identificar componentes del sistema adecuados para validación mediante pruebas unitarias.
+- Definir una estrategia de pruebas alineada con la arquitectura del producto.
 - Seleccionar herramientas compatibles con las tecnologías utilizadas por Focalboard.
-
-- Organizar el proceso de validación considerando módulos principales del sistema.
-
-- Establecer una metodología que permita realizar pruebas aisladas, repetibles y mantenibles.
-
-- Facilitar la detección temprana de defectos durante el ciclo de desarrollo del software.
-
-- Generar una documentación organizada que sirva como referencia para las siguientes etapas del proyecto.
+- Establecer un ambiente controlado para la ejecución del proceso de pruebas.
+- Aplicar principios de aislamiento entre componentes.
+- Facilitar la detección temprana de defectos durante el desarrollo.
+- Mantener una documentación organizada del proceso de aseguramiento de calidad.
 
 ---
 
-## 3. Arquitectura considerada para las pruebas
+## 3. Metodología de realización de pruebas unitarias
 
-Debido a la estructura del proyecto, la planificación de pruebas se divide considerando las principales capas que conforman Focalboard.
-
----
-
-### 3.1 Backend - Go
-
-El backend contiene la lógica principal del sistema, servicios internos y comunicación con los datos.
-
-Las pruebas unitarias estarán orientadas a componentes relacionados con:
-
-- Modelos y estructuras principales del sistema.
-- Servicios internos.
-- Lógica de negocio.
-- Gestión de tableros.
-- Gestión de tarjetas.
-- Administración de usuarios y permisos.
-- Comunicación mediante API REST.
-
-El objetivo dentro del backend es validar unidades específicas del código evitando dependencias externas innecesarias.
+La metodología definida busca organizar el proceso de pruebas mediante etapas progresivas que permitan mantener control sobre las actividades realizadas.
 
 ---
 
-### 3.2 Frontend - React y TypeScript
+### 3.1 Análisis del sistema
 
-El frontend representa la interacción entre el usuario y el sistema.
-
-El proceso de pruebas considera componentes relacionados con:
-
-- Componentes visuales reutilizables.
-- Manejo de estados.
-- Renderizado de interfaces.
-- Interacción con vistas principales.
-- Validación del comportamiento esperado de elementos de usuario.
-
-El objetivo es asegurar que los componentes funcionen correctamente de manera independiente.
-
----
-
-## 4. Metodología de realización
-
-El proceso de pruebas unitarias seguirá una metodología incremental organizada en diferentes etapas.
-
----
-
-### 4.1 Análisis del sistema
-
-Inicialmente se realizará un estudio de la arquitectura del proyecto para comprender:
+Inicialmente se realizará un estudio de la arquitectura de Focalboard considerando:
 
 - Organización del código fuente.
+- Tecnologías utilizadas.
 - Separación de responsabilidades.
-- Dependencias existentes.
-- Funcionamiento de los módulos principales.
+- Componentes principales del sistema.
 
-Este análisis permitirá seleccionar adecuadamente las unidades consideradas dentro del proceso de testing.
+El análisis permitirá identificar unidades independientes adecuadas para pruebas.
 
 ---
 
-### 4.2 Selección de componentes
+### 3.2 Selección de componentes
 
-Los componentes serán seleccionados tomando en cuenta:
+Los componentes serán seleccionados considerando:
 
-- Importancia dentro del funcionamiento del producto.
+- Importancia dentro del funcionamiento del sistema.
 - Complejidad de la lógica implementada.
-- Impacto sobre funcionalidades principales.
-- Independencia respecto a otros módulos.
-
-La finalidad es priorizar aquellas partes donde las pruebas unitarias generen mayor valor.
+- Impacto dentro del producto.
+- Capacidad de ser evaluados de manera aislada.
 
 ---
 
-### 4.3 Aislamiento de unidades
+### 3.3 Aislamiento de unidades
 
-Las pruebas unitarias estarán enfocadas en evaluar componentes individuales sin depender directamente de otros elementos del sistema.
+Las pruebas unitarias estarán enfocadas en evaluar componentes individuales sin depender directamente de otros elementos.
 
-Para conseguir este aislamiento se utilizarán mecanismos como:
+Para ello se utilizarán:
 
 - Simulación de dependencias.
-- Uso de datos controlados.
-- Separación entre lógica evaluada y servicios externos.
+- Objetos Mock.
+- Datos controlados.
+- Separación de responsabilidades.
+
+Esto permite validar únicamente el comportamiento de la unidad evaluada.
 
 ---
 
-### 4.4 Automatización del proceso
+### 3.4 Automatización
 
-El enfoque estará orientado hacia pruebas automatizadas que puedan ejecutarse de manera repetitiva durante el ciclo de desarrollo.
+El proceso estará orientado a pruebas automatizadas que puedan ejecutarse repetidamente durante el desarrollo.
 
-Esto permitirá:
+La automatización permitirá:
 
-- Detectar errores tempranamente.
-- Facilitar cambios futuros.
-- Reducir problemas durante mantenimiento.
-- Incrementar la estabilidad del sistema.
+- Detectar defectos tempranamente.
+- Reducir validaciones manuales repetitivas.
+- Mantener estabilidad ante cambios futuros.
+
+---
+
+## 4. Estrategia de pruebas unitarias
+
+La estrategia definida está orientada a validar pequeñas unidades funcionales del sistema mediante un proceso controlado.
+
+Flujo considerado:
+
+```text
+Análisis del componente
+          ↓
+Preparación del entorno
+          ↓
+Aislamiento de dependencias
+          ↓
+Preparación de datos controlados
+          ↓
+Ejecución automatizada
+          ↓
+Evaluación del comportamiento
+```
+
+Principios aplicados:
+
+- Independencia entre pruebas.
+- Ejecución repetible.
+- Bajo acoplamiento.
+- Organización modular.
+- Facilidad de mantenimiento.
 
 ---
 
 ## 5. Herramientas seleccionadas
 
-La selección de herramientas se realizó considerando las tecnologías utilizadas por Focalboard.
+Las herramientas fueron seleccionadas tomando como referencia las tecnologías utilizadas por Focalboard.
 
 ---
 
-### 5.1 Herramientas Backend
+### 5.1 Backend
 
-#### Go Testing Package
+| Herramienta | Uso |
+|---|---|
+| Go Testing Package | Framework nativo de Go para creación y ejecución de pruebas unitarias |
+| Testify | Librería para mejorar validaciones mediante aserciones |
+| Gomock | Creación de objetos simulados para aislar dependencias |
 
-Framework de pruebas incorporado dentro del lenguaje **Go**.
-
-Permite construir pruebas unitarias para funciones, métodos y componentes internos del backend manteniendo compatibilidad directa con el proyecto.
-
----
-
-#### Testify
-
-Biblioteca utilizada como complemento del sistema de pruebas de Go.
-
-Proporciona mecanismos de validación mediante aserciones, permitiendo crear pruebas más organizadas, expresivas y mantenibles.
+Estas herramientas permiten validar funciones y componentes internos del backend sin depender de servicios externos.
 
 ---
 
-#### Gomock
+### 5.2 Frontend
 
-Herramienta utilizada para generar simulaciones de interfaces y dependencias.
+| Herramienta | Uso |
+|---|---|
+| Jest | Framework para pruebas unitarias en JavaScript y TypeScript |
+| React Testing Library | Validación del comportamiento de componentes React |
+| jsdom | Simulación de un navegador dentro del entorno de pruebas |
 
-Su objetivo es facilitar el aislamiento de componentes durante las pruebas unitarias.
-
----
-
-### 5.2 Herramientas Frontend
-
-#### Jest
-
-Framework utilizado dentro del ecosistema JavaScript y TypeScript para la creación y organización de pruebas unitarias.
-
-Permite validar lógica asociada a componentes del frontend.
+Estas herramientas permiten evaluar componentes visuales manteniendo independencia respecto a la ejecución completa del sistema.
 
 ---
 
-#### React Testing Library
+### 5.3 Gestión del proyecto
 
-Biblioteca orientada a validar componentes desarrollados en React considerando principalmente el comportamiento observado por el usuario.
-
-Favorece pruebas enfocadas en funcionalidad antes que en detalles internos de implementación.
-
----
-
-#### jsdom
-
-Herramienta que permite simular un entorno de navegador dentro de un ambiente de pruebas.
-
-Esto facilita evaluar componentes web sin requerir un navegador real.
+| Herramienta | Uso |
+|---|---|
+| GitHub | Control de versiones y repositorio del proyecto |
+| GitHub Projects | Organización mediante tablero Kanban/Scrum |
+| GitHub Wiki | Documentación del plan de pruebas |
 
 ---
 
-## 6. Organización del proceso de pruebas
+## 6. Ambiente de pruebas
 
-La organización del proceso seguirá un flujo progresivo durante el desarrollo del proyecto.
+El proceso de pruebas unitarias será desarrollado inicialmente dentro de un entorno local controlado.
+
+La elección de este ambiente permite:
+
+- Controlar versiones de herramientas.
+- Administrar dependencias.
+- Ejecutar pruebas durante el desarrollo.
+- Facilitar la depuración de errores.
 
 ---
+
+### 6.1 Máquina utilizada para pruebas
+
+El entorno definido corresponde a una estación de trabajo local preparada para la instalación del proyecto, configuración de dependencias y ejecución de herramientas de testing.
+
+| Elemento | Especificación |
+|---|---|
+| Tipo de entorno | Local |
+| Sistema operativo | Windows 11 |
+| Arquitectura | 64 bits |
+| Procesador | AMD Ryzen 5 5600 |
+| Memoria RAM | 16 GB DDR4 |
+| Tarjeta gráfica | NVIDIA GeForce RTX 4060 |
+| Almacenamiento | SSD M.2 de 1 TB |
+
+Este ambiente proporciona los recursos necesarios para ejecutar pruebas unitarias tanto en backend como frontend.
+
+---
+
+### 6.2 Entorno Backend
+
+| Elemento | Tecnología |
+|---|---|
+| Lenguaje | Go |
+| Framework de pruebas | Go Testing Package |
+| Librerías adicionales | Testify, Gomock |
+
+---
+
+### 6.3 Entorno Frontend
+
+| Elemento | Tecnología |
+|---|---|
+| Entorno JavaScript | Node.js |
+| Gestor de paquetes | npm |
+| Framework Frontend | React |
+| Lenguaje | TypeScript |
+| Testing | Jest |
+| Component Testing | React Testing Library |
+
+---
+
+### 6.4 Navegadores considerados
+
+Aunque las pruebas unitarias no dependen directamente de un navegador completo, se consideran navegadores para validaciones durante desarrollo.
+
+| Navegador | Uso |
+|---|---|
+| Google Chrome | Validación principal durante desarrollo |
+| Microsoft Edge | Validación secundaria basada en Chromium |
+
+---
+
+## 7. Organización del proceso
+
+La planificación del proceso se divide en fases:
 
 ### Fase 1: Planificación
 
-Actividades consideradas durante el primer hito:
+- Análisis del producto.
+- Revisión tecnológica.
+- Selección de herramientas.
+- Documentación inicial.
 
-- Investigación del producto seleccionado.
-- Análisis inicial del repositorio.
-- Identificación de tecnologías utilizadas.
-- Definición del enfoque de pruebas.
-- Elaboración de documentación técnica.
+### Fase 2: Preparación
 
----
-
-### Fase 2: Preparación técnica
-
-Actividades consideradas para etapas posteriores:
-
-- Configuración del entorno de pruebas.
-- Preparación de herramientas seleccionadas.
+- Configuración del entorno.
+- Instalación de dependencias.
 - Organización de módulos.
-- Revisión de dependencias.
+
+### Fase 3: Implementación progresiva
+
+- Desarrollo de pruebas unitarias.
+- Automatización.
+- Mantenimiento continuo.
 
 ---
 
-### Fase 3: Aplicación progresiva
+## 8. Buenas prácticas consideradas
 
-Una vez definido el entorno, el proceso continuará con la implementación progresiva siguiendo la estrategia establecida.
+Durante el proceso se consideran principios fundamentales de pruebas unitarias:
 
----
-
-## 7. Buenas prácticas consideradas
-
-Durante el proceso de pruebas unitarias se considerarán los siguientes principios:
-
-- Mantener independencia entre pruebas.
-- Evitar dependencias innecesarias.
-- Utilizar una estructura organizada.
-- Mantener nombres claros y descriptivos.
-- Documentar los cambios realizados.
-- Adaptar las pruebas conforme evolucione el sistema.
+- Cada prueba debe validar una única responsabilidad.
+- Las pruebas deben ser independientes.
+- Deben poder repetirse obteniendo resultados consistentes.
+- No deben depender de servicios externos.
+- Deben mantenerse actualizadas junto con el código fuente.
 
 ---
 
-## 8. Gestión y documentación
+## 9. Glosario
 
-Para mantener una correcta organización del proyecto se utilizarán diferentes herramientas colaborativas.
-
----
-
-### GitHub
-
-Repositorio principal utilizado para almacenar:
-
-- Código fuente del proyecto.
-- Documentación técnica.
-- Historial de cambios realizados.
-
----
-
-### GitHub Projects
-
-Herramienta utilizada para organizar actividades mediante un tablero basado en metodología Kanban/Scrum.
-
-Permitirá visualizar el avance del proyecto y distribuir responsabilidades dentro del equipo.
+| Término | Descripción |
+|---|---|
+| Prueba unitaria | Validación enfocada en comprobar una unidad específica de código de manera aislada |
+| Unidad de software | Función, método, clase o componente que puede evaluarse individualmente |
+| Mock | Objeto utilizado para simular una dependencia real durante una prueba |
+| Assertion | Comparación entre un resultado obtenido y uno esperado |
+| Backend | Parte del sistema encargada de lógica y procesamiento |
+| Frontend | Capa encargada de la interacción visual con el usuario |
+| Framework de pruebas | Herramienta utilizada para crear y ejecutar pruebas |
+| Automatización | Ejecución de pruebas mediante herramientas sin intervención manual constante |
+| Cobertura de código | Métrica que representa qué partes del código son consideradas por pruebas |
+| Test Suite | Conjunto organizado de pruebas relacionadas |
 
 ---
 
-### GitHub Wiki
+## 10. Conclusión
 
-Espacio utilizado para centralizar la documentación del proceso de pruebas.
+El Plan de Pruebas Unitarias para Focalboard establece una estructura organizada para realizar validaciones sobre unidades individuales del sistema.
 
-Contendrá información relacionada con:
+La definición de metodología, estrategia, herramientas y ambiente permite preparar un proceso de pruebas alineado con la arquitectura real del producto.
 
-- Planificación.
-- Alcance definido.
-- Herramientas seleccionadas.
-- Estrategia aplicada.
-- Organización del proyecto.
-
----
-
-## 9. Conclusión
-
-El plan de pruebas unitarias establece una base organizada para asegurar la calidad del sistema **Focalboard**.
-
-La definición de objetivos, metodología, herramientas y estrategia permitirá que las siguientes etapas del proyecto puedan desarrollarse siguiendo un proceso estructurado y alineado con las características técnicas del software.
-
-La planificación realizada durante este primer hito permitirá mejorar la mantenibilidad del proyecto, facilitar la detección temprana de defectos y contribuir al desarrollo de un producto más confiable.
+Este enfoque facilita la detección temprana de defectos, mejora la mantenibilidad del software y proporciona una base sólida para las siguientes etapas del proyecto.able.
