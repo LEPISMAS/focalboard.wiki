@@ -44,6 +44,7 @@ PU-BLK-35 | getBoardAndCard | padre inexistente | Verifica que la ausencia de un
 
 
 <h4>Módulo: Boards</h4>
+
 Código | Función de Prueba | Escenario | Descripción | Resultado
 -- | -- | -- | -- | --
 PU-BRD-01 | TestAddMemberToBoard | base case | Verifica la adición correcta de un nuevo miembro a un tablero. | PASSED
