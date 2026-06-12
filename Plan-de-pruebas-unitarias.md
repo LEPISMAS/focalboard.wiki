@@ -1,42 +1,5 @@
 # Plan de Pruebas Unitarias para Focalboard
 
-## 1. Visión general
-
-El presente documento define el plan de pruebas unitarias aplicado al sistema **Focalboard**, una plataforma colaborativa orientada a la gestión de proyectos mediante tableros, tarjetas y espacios de trabajo.
-
-El propósito del plan es establecer la estrategia, metodología, herramientas y entorno necesario para realizar un proceso organizado de validación unitaria sobre los componentes principales del sistema.
-
-Focalboard posee una arquitectura cliente-servidor conformada principalmente por:
-
-- Backend desarrollado en **Go**.
-- Frontend desarrollado con **React y TypeScript**.
-- Comunicación mediante servicios internos y API REST.
-
-Debido a esta arquitectura, las pruebas unitarias serán planificadas considerando la separación entre componentes backend y frontend, manteniendo independencia entre las unidades evaluadas.
-
----
-
-## 2. Objetivos de las pruebas unitarias
-
-### Objetivo general
-
-Definir un plan estructurado de pruebas unitarias para Focalboard que permita establecer la metodología, herramientas, estrategia y ambiente necesario para validar unidades individuales del sistema, contribuyendo a mejorar la calidad y mantenibilidad del software.
-
----
-
-### Objetivos específicos
-
-- Identificar componentes del sistema adecuados para validación mediante pruebas unitarias.
-- Definir una estrategia de pruebas alineada con la arquitectura del producto.
-- Seleccionar herramientas compatibles con las tecnologías utilizadas por Focalboard.
-- Establecer un ambiente controlado para la ejecución del proceso de pruebas.
-- Aplicar principios de aislamiento entre componentes.
-- Facilitar la detección temprana de defectos durante el desarrollo.
-- Mantener una documentación organizada del proceso de aseguramiento de calidad.
-
----
-
-## 3. Plan de Pruebas
 # Matriz de Trazabilidad: Requisito -> Caso de Prueba - Proyecto Focalboard
 
 Este documento define la **Matriz de Trazabilidad** que mapea las Historias de Usuario (Requisitos Funcionales) con sus respectivos Casos de Prueba (CP) funcionales para el proyecto Focalboard. Permite asegurar que cada funcionalidad implementada cuente con una estrategia de validación de caja negra.
