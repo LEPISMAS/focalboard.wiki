@@ -43,128 +43,159 @@ Este documento define la **Matriz de Trazabilidad** que mapea las Historias de U
 
 ---
 
-## 1. Matriz de Trazabilidad Consolidada
+# Especificación y Diseño de Pruebas Unitarias - Proyecto Focalboard
 
-| ID Requisito (HU) | Nombre del Requisito | ID Caso de Prueba (CP) | Nombre del Caso de Prueba | Tipo de Prueba | Estado de Ejecución |
-| :--- | :--- | :--- | :--- | :---: | :---: |
-| **HU-01** | Creación de Tableros | **CP-01-01** | Creación exitosa de un tablero en blanco | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-01-02** | Creación de tablero a partir de plantilla "Project Tasks" | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-01-03** | Creación de tablero a partir de plantilla "Meeting Agenda" | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-02** | Edición de Metadatos del Tablero | **CP-02-01** | Modificación del título del tablero | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-02-02** | Modificación de la descripción del tablero | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-02-03** | Selección de un emoji como icono de tablero | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-03** | Archivo y Eliminación de Tableros | **CP-03-01** | Eliminación permanente de tablero con confirmación | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-03-02** | Archivar un tablero activo | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-03-03** | Restaurar un tablero archivado | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-04** | Creación de Tarjetas | **CP-04-01** | Creación de tarjeta en una columna desde vista Kanban | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-04-02** | Creación de tarjeta (fila) en vista de Tabla | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-05** | Edición de Título y Descripción | **CP-05-01** | Modificación del título de una tarjeta | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-05-02** | Redacción de descripción usando formato Markdown | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-06** | Comentarios en Tarjetas | **CP-06-01** | Publicar comentario válido en una tarjeta | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-06-02** | Validación de envío de comentario vacío | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-07** | Gestión de Archivos Adjuntos | **CP-07-01** | Subir archivo adjunto válido (Imagen/PDF) | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-07-02** | Descarga de un archivo adjunto desde la tarjeta | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-07-03** | Eliminación de un archivo adjunto | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-08** | Movimiento de Tarjetas (Drag & Drop) | **CP-08-01** | Arrastrar tarjeta entre columnas en Kanban (cambio estado) | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-08-02** | Reordenar tarjetas verticalmente en la misma columna | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-09** | Gestión de Múltiples Vistas | **CP-09-01** | Creación de una nueva vista tipo Calendario | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-09-02** | Alternar entre vistas (Kanban, Tabla, Calendario) | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-10** | Filtrado Dinámico de Tarjetas | **CP-10-01** | Aplicar un filtro por propiedad única (ej. Priority) | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-10-02** | Aplicar filtros múltiples combinados con lógica "AND" | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-11** | Ordenamiento de Tarjetas (Sorting) | **CP-11-01** | Ordenar tarjetas por fecha de entrega de forma ascendente | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-11-02** | Configurar ordenamiento múltiple (Prioridad + Fecha) | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-12** | Agrupación y Visibilidad de Columnas | **CP-12-01** | Cambiar agrupación (Group by) de estado a prioridad | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-12-02** | Ocultar y mostrar columnas en la vista Kanban | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-13** | Propiedades Personalizadas | **CP-13-01** | Crear nueva propiedad de tablero (Multi-select) | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-13-02** | Cambiar tipo de propiedad existente (ej. Text a URL) | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-14** | Valores de Propiedades | **CP-14-01** | Asignación de fecha usando el selector de calendario | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-14-02** | Crear y asignar nueva opción con color en propiedad Select | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-15** | Autenticación de Usuarios | **CP-15-01** | Registro de usuario nuevo con datos válidos | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-15-02** | Intento de registro con contraseña de longitud inválida | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-15-03** | Inicio de sesión exitoso con credenciales correctas | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-15-04** | Cierre de sesión exitoso | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-16** | Invitación y Roles | **CP-16-01** | Generación de enlace de invitación al tablero | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-16-02** | Unión de un nuevo miembro vía enlace y validación de rol | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-16-03** | Cambio de rol de un colaborador (Viewer a Editor) | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-17** | Perfil e Idioma | **CP-17-01** | Cambio de tema visual de la interfaz a modo oscuro | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-17-02** | Modificación del idioma del usuario a español | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-18** | Exportación de Tableros | **CP-18-01** | Exportar tablero completo a archivo `.boardarchive` | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-18-02** | Exportar tarjetas de tablero a formato CSV | Funcional (Caja Negra) | Pendiente (Manual) |
-| **HU-19** | Importación de Tableros | **CP-19-01** | Importar tablero desde archivo `.boardarchive` | Funcional (Caja Negra) | Pendiente (Manual) |
-| | | **CP-19-02** | Importar datos de un tablero exportado desde Trello | Funcional (Caja Negra) | Pendiente (Manual) |
+Este documento define el diseño detallado y las especificaciones de las **Pruebas Unitarias (PU)** requeridas para el proyecto Focalboard, de acuerdo con las fases de incremento de cobertura detalladas en el **Plan de Pruebas Unitarias**. 
+
+El diseño está dividido en dos partes principales, apuntando a los cuellos de botella identificados: la lógica de negocio del servidor (`server/app`) y los componentes de interacción visual de la interfaz de usuario (`webapp/src/components`), con el objetivo de elevar la cobertura de código del 56% actual al **85%** requerido.
 
 ---
 
-## 2. Detalle de Casos de Prueba (Objetivo y Expectativa)
+## 1. Mapeo General de Pruebas Unitarias
 
-Para cada caso de prueba de la matriz, se establece el objetivo de la prueba y el resultado esperado:
+| ID Prueba | Tipo de Unidad | Componente / Paquete | Unidad de Código a Probar (Función/Componente) | Objetivo del Test |
+| :--- | :---: | :--- | :--- | :--- |
+| **PU-APP-01** | Backend (Go) | `server/app/blocks.go` | `App.CreateBlock` | Validar la inserción de un bloque tipo tarjeta con almacenamiento exitoso. |
+| **PU-APP-02** | Backend (Go) | `server/app/blocks.go` | `App.DeleteBlock` | Comprobar que eliminar un bloque inexistente retorne un error controlado `ErrNotFound`. |
+| **PU-APP-03** | Backend (Go) | `server/app/members.go` | `App.AddMember` | Verificar la asignación de miembros y auditoría del rol del colaborador. |
+| **PU-APP-04** | Backend (Go) | `server/app/import.go` | `App.ImportTrello` | Asegurar que la subida de un JSON corrupto de Trello lance una excepción de parsing. |
+| **PU-APP-05** | Backend (Go) | `server/app/export.go` | `App.ExportBoardArchive` | Validar que el empaquetado del archivo comprimido genere la estructura ZIP y JSONL correcta. |
+| **PU-UI-01** | Frontend (React) | `webapp/.../CardDetail` | Componente `<CardDetail>` | Verificar que la escritura y clic en enviar comentario dispare la acción de publicación. |
+| **PU-UI-02** | Frontend (React) | `webapp/.../BoardView` | Componente `<BoardViewSelector>` | Validar que el clic en la pestaña de vista "Table" cambie el estado de renderizado. |
+| **PU-UI-03** | Frontend (React) | `webapp/.../Sidebar` | Componente `<Sidebar>` | Verificar que la lista de tableros del usuario en el store Redux se renderice completamente. |
+| **PU-UI-04** | Frontend (React) | `webapp/.../Settings` | Componente `<SettingsDialog>` | Validar que el selector de tema modifique el estado del tema de visualización global (Dark/Light). |
+| **PU-UI-05** | Frontend (React) | `webapp/.../Properties` | Componente `<CardPropertyDate>` | Verificar que la selección en el calendario interactivo actualice la propiedad de fecha. |
 
-### Módulo: Gestión de Tableros (HU-01 a HU-03)
-* **CP-01-01 (Crear Tablero Vacío):** 
-  * *Objetivo:* Validar que un usuario pueda inicializar un tablero sin información previa.
-  * *Resultado Esperado:* Se añade un nuevo tablero con título "Untitled" en la barra lateral izquierda y la sección central se muestra en blanco.
-* **CP-01-02 (Crear Tablero desde Plantilla):**
-  * *Objetivo:* Verificar que al seleccionar la plantilla "Project Tasks", el tablero se genere con columnas como *To Do*, *In Progress*, *Done* y tarjetas preestablecidas.
-  * *Resultado Esperado:* Tablero creado exitosamente con la estructura y las 3 a 5 tarjetas de demostración correspondientes a la plantilla.
-* **CP-02-01 (Modificar Título):**
-  * *Objetivo:* Probar el cambio dinámico del título del tablero.
-  * *Resultado Esperado:* Al cambiar el nombre de "Untitled" a "Proyecto Software Hito 2", el encabezado y el elemento de la barra lateral se actualizan de inmediato.
-* **CP-03-01 (Eliminar Tablero):**
-  * *Objetivo:* Validar el borrado total de un tablero con previo mensaje de alerta.
-  * *Resultado Esperado:* Se visualiza un modal de confirmación. Al confirmar, el tablero desaparece de la barra lateral y no es accesible por URL.
+---
 
-### Módulo: Gestión de Tarjetas (HU-04 a HU-08)
-* **CP-04-01 (Crear Tarjeta en Kanban):**
-  * *Objetivo:* Validar la adición de una tarjeta en una columna específica de la vista Kanban.
-  * *Resultado Esperado:* La tarjeta aparece en la parte inferior de la columna seleccionada con el título por defecto "Untitled".
-* **CP-05-02 (Descripción con Markdown):**
-  * *Objetivo:* Verificar que el campo descripción procese y muestre la sintaxis Markdown.
-  * *Resultado Esperado:* El texto descriptivo se renderiza en negritas, listas y bloques de código según lo digitado.
-* **CP-06-01 (Añadir Comentario):**
-  * *Objetivo:* Comprobar que los comentarios se añaden cronológicamente a la sección de discusión de la tarjeta.
-  * *Resultado Esperado:* Comentario visible indicando el usuario creador y la marca temporal "hace unos segundos".
-* **CP-07-01 (Subir Adjunto):**
-  * *Objetivo:* Probar la carga de un archivo adjunto PDF de 2MB.
-  * *Resultado Esperado:* Carga exitosa. Se muestra el nombre del archivo adjunto y el enlace para su descarga dentro del modal de la tarjeta.
-* **CP-08-01 (Drag & Drop de Tarjetas):**
-  * *Objetivo:* Verificar que al arrastrar una tarjeta de la columna "To Do" a "Done", se modifique el estado de la tarea.
-  * *Resultado Esperado:* La tarjeta permanece en la columna "Done" y al abrir la tarjeta, el campo de propiedad "Status" se ha actualizado a "Done".
+## 2. Especificación de Pruebas Unitarias del Backend (Go)
 
-### Módulo: Vistas de Tablero (HU-09 a HU-12)
-* **CP-09-01 (Crear Vista de Calendario):**
-  * *Objetivo:* Comprobar la generación de una vista mensual tipo calendario.
-  * *Resultado Esperado:* Se crea una pestaña nueva y las tarjetas se muestran posicionadas en las fechas correspondientes.
-* **CP-10-01 (Filtrar Tarjetas):**
-  * *Objetivo:* Aplicar un filtro para aislar tareas con prioridad alta.
-  * *Resultado Esperado:* La interfaz oculta todas las tarjetas cuya propiedad "Priority" sea diferente a "High".
-* **CP-11-01 (Ordenar Tarjetas):**
-  * *Objetivo:* Ordenar de manera ascendente por la fecha de vencimiento.
-  * *Resultado Esperado:* Las tareas se listan de la fecha más antigua/cercana a la más lejana.
+A continuación se detallan los casos de prueba diseñados para la lógica de negocio del servidor en Go (`server/app`).
 
-### Módulo: Atributos y Propiedades (HU-13 a HU-14)
-* **CP-13-01 (Crear Propiedad Multi-select):**
-  * *Objetivo:* Añadir un nuevo atributo que admita múltiples selecciones para categorizar tarjetas.
-  * *Resultado Esperado:* Se crea la propiedad; al abrir cualquier tarjeta del tablero se muestra el nuevo campo listo para recibir valores.
-* **CP-14-02 (Crear Opción Colorida):**
-  * *Objetivo:* Añadir una nueva etiqueta de selección con un color personalizado.
-  * *Resultado Esperado:* Se guarda la nueva etiqueta (ej. "Frontend") con el color seleccionado y se puede asignar a las tarjetas.
+### PU-APP-01: Creación de Bloque de Tarjeta Exitosa (`CreateBlock`)
+* **Unidad Bajo Prueba:** `App.CreateBlock(block *model.Block, userID string)`
+* **Precondición:** El usuario creador existe y la sesión es válida.
+* **Mocks Configurados:** 
+  * Mock `Store.CreateBlock(block)` configurado para retornar `nil` (sin error) y asignar un ID aleatorio.
+* **Datos de Entrada (Parámetros):**
+  * `block`: Puntero a objeto `model.Block` con tipo `"card"`, título `"Nueva Tarea"`, parentID `"board-1"`.
+  * `userID`: `"user-admin-1"`.
+* **Secuencia Lógica / Pasos:**
+  1. Instanciar la estructura `App` inyectando el mock del `Store`.
+  2. Invocar `CreateBlock` pasando el bloque y el ID de usuario.
+* **Aserciones (Criterio de Aceptación):**
+  * `assert.NoError(t, err)`: No debe retornar error.
+  * `assert.NotEmpty(t, returnedBlock.ID)`: El ID de la tarjeta debe haber sido generado.
+  * `assert.Equal(t, "Nueva Tarea", returnedBlock.Title)`: El título debe coincidir.
 
-### Módulo: Seguridad e Invitaciones (HU-15 a HU-17)
-* **CP-15-01 (Registro de Usuario):**
-  * *Objetivo:* Crear un nuevo perfil en el servidor autónomo de Focalboard.
-  * *Resultado Esperado:* Registro exitoso y redirección al área de trabajo principal.
-* **CP-15-02 (Contraseña Corta):**
-  * *Objetivo:* Validar la restricción de seguridad de longitud mínima de clave.
-  * *Resultado Esperado:* Mensaje de error indicando que la contraseña no cumple con la longitud mínima de caracteres.
-* **CP-16-01 (Generar Enlace de Invitación):**
-  * *Objetivo:* Crear un enlace para que otros miembros se sumen al tablero.
-  * *Resultado Esperado:* Enlace copiado al portapapeles con un token único de invitación generado por el backend.
+### PU-APP-02: Retorno de Error al Eliminar un Bloque Inexistente (`DeleteBlock`)
+* **Unidad Bajo Prueba:** `App.DeleteBlock(blockID string, modifiedBy string)`
+* **Precondición:** Ninguna.
+* **Mocks Configurados:**
+  * Mock `Store.GetBlock(blockID)` configurado para retornar `nil` (objeto nulo) y un error del tipo `ErrNotFound`.
+* **Datos de Entrada:**
+  * `blockID`: `"invalid-block-uuid-9999"`.
+  * `modifiedBy`: `"user-editor-1"`.
+* **Secuencia Lógica:**
+  1. Invocar `DeleteBlock` con el ID inexistente.
+* **Aserciones:**
+  * `assert.Error(t, err)`: Debe retornar un error.
+  * `assert.True(t, model.IsErrNotFound(err))`: El error debe ser específicamente de tipo "No Encontrado".
 
-### Módulo: Integraciones y Exportación (HU-18 a HU-19)
-* **CP-18-01 (Exportar a Boardarchive):**
-  * *Objetivo:* Validar la exportación nativa de la base de datos del tablero.
-  * *Resultado Esperado:* Descarga de un archivo `.boardarchive` comprimido conteniendo el JSON del tablero y las imágenes adjuntas.
-* **CP-19-01 (Importar Boardarchive):**
-  * *Objetivo:* Validar la restauración de un tablero desde un archivo `.boardarchive`.
-  * *Resultado Esperado:* Reconstrucción completa del tablero en el espacio de trabajo con la misma cantidad de tarjetas, comentarios y adjuntos del respaldo.
+### PU-APP-03: Asociación Exitosa de Miembro a Tablero (`AddMember`)
+* **Unidad Bajo Prueba:** `App.AddMember(boardID string, userID string, role string)`
+* **Precondición:** El tablero `"board-1"` y el usuario `"user-2"` existen en el sistema.
+* **Mocks Configurados:**
+  * Mock `Store.AddMember(membership)` retorna `nil` (éxito).
+  * Mock `AuditService.LogAddMember(...)` registra el evento en el log.
+* **Datos de Entrada:**
+  * `boardID`: `"board-1"`, `userID`: `"user-2"`, `role`: `"Editor"`.
+* **Aserciones:**
+  * `assert.NoError(t, err)`.
+  * El mock de `AuditService` debe verificar que la función fue llamada exactamente una (1) vez.
 
+### PU-APP-04: Excepción de Formato en Importador de Trello (`ImportTrello`)
+* **Unidad Bajo Prueba:** `App.ImportTrello(reader io.Reader, workspaceID string)`
+* **Precondición:** N/A.
+* **Datos de Entrada:** `[]byte("{ invalid json data ... }")` provisto como flujo de entrada.
+* **Secuencia Lógica:**
+  1. Pasar el JSON corrupto a través del lector de entrada (`io.Reader`).
+  2. Llamar a `ImportTrello`.
+* **Aserciones:**
+  * `assert.Error(t, err)`: Debe fallar en la etapa de parsing de JSON.
+  * Las llamadas a `Store.SaveBlock` nunca deben ocurrir (cero interacciones).
+
+### PU-APP-05: Validación de Estructura de Exportación (`ExportBoardArchive`)
+* **Unidad Bajo Prueba:** `App.ExportBoardArchive(boardID string, writer io.Writer)`
+* **Precondición:** El tablero `"board-1"` contiene 2 tarjetas.
+* **Mocks Configurados:**
+  * Mock `Store.GetBoard("board-1")` retorna el objeto tablero.
+  * Mock `Store.GetBlocksForBoard("board-1")` retorna un array con 2 bloques.
+* **Datos de Entrada:**
+  * `boardID`: `"board-1"`.
+  * `writer`: Instancia de `bytes.Buffer` para capturar el flujo de salida.
+* **Aserciones:**
+  * `assert.NoError(t, err)`.
+  * Comprobar que los primeros bytes escritos en el buffer correspondan a la cabecera mágica de un archivo comprimido ZIP (`PK\003\004`).
+
+---
+
+## 3. Especificación de Pruebas Unitarias del Frontend (React/Jest)
+
+A continuación se detallan los casos de prueba de interacción diseñados para los componentes del frontend (`webapp/src/components`).
+
+### PU-UI-01: Envío de Comentario en Componente `<CardDetail>`
+* **Componente Bajo Prueba:** `<CardDetail card={mockCard} />`
+* **Precondición:** El componente se monta correctamente dentro de un proveedor mock de Redux.
+* **Mocks Configurados:**
+  * Mock de la función despachadora de Redux (`useAppDispatch`).
+  * API local mockeada para interceptar `postComment`.
+* **Datos de Entrada / Interacción:**
+  * Simular tipeo de texto `"Listo para revisión"` en el cuadro `<textarea placeholder="Write a comment..."/>`.
+  * Simular clic en el botón `<button>Send</button>`.
+* **Secuencia Lógica:**
+  1. Renderizar el componente con una tarjeta de ejemplo.
+  2. Encontrar el input por su placeholder.
+  3. Modificar su valor.
+  4. Encontrar y hacer clic en el botón de enviar.
+* **Aserciones:**
+  * El mock de la llamada API `postComment` debe ser invocado con la cadena `"Listo para revisión"`.
+  * El valor del `<textarea>` en el DOM debe retornar a una cadena vacía `""` tras el envío.
+
+### PU-UI-02: Cambio de Vista en Componente `<BoardViewSelector>`
+* **Componente Bajo Prueba:** `<BoardViewSelector views={mockViews} activeView={mockViews[0]} />`
+* **Precondición:** Hay dos vistas en el mock: 0 (Kanban) y 1 (Table).
+* **Mocks Configurados:** Mock de la acción de cambio de vista del Store Redux.
+* **Datos de Entrada / Interacción:**
+  * Clic en el elemento de pestaña de la interfaz con el rol de botón y nombre `"Table"`.
+* **Aserciones:**
+  * Verificar que se dispare el evento callback de selección `onChangeView` pasando el ID de la vista de Tabla.
+
+### PU-UI-03: Carga de Tableros en `<Sidebar>`
+* **Componente Bajo Prueba:** `<Sidebar />`
+* **Precondición:** El Store Mock de Redux está inicializado con un estado que contiene dos tableros activos: `[{id: "b1", title: "Sprint 1"}, {id: "b2", title: "Planificación"}]`.
+* **Datos de Entrada:** N/A.
+* **Secuencia Lógica:**
+  1. Renderizar el Sidebar encapsulado en un `BrowserRouter` de pruebas.
+* **Aserciones:**
+  * `expect(screen.getByText("Sprint 1")).toBeInTheDocument()`: Debe estar presente en el DOM.
+  * `expect(screen.getByText("Planificación")).toBeInTheDocument()`: Debe estar presente en el DOM.
+
+### PU-UI-04: Seteo de Tema Oscuro en `<SettingsDialog>`
+* **Componente Bajo Prueba:** `<SettingsDialog />`
+* **Precondición:** El diálogo de opciones de configuración global está abierto en pantalla.
+* **Datos de Entrada / Interacción:**
+  * Hacer clic sobre el menú desplegable "Theme".
+  * Hacer clic sobre la opción de texto "Dark".
+* **Aserciones:**
+  * Validar que se dispare la acción de Redux `setTheme` con el payload `"dark"`.
+  * Comprobar que la clase CSS del contenedor raíz o elemento body cambie a `.theme-dark`.
+
+### PU-UI-05: Modificación de Fecha Límite en `<CardPropertyDate>`
+* **Componente Bajo Prueba:** `<CardPropertyDate value={null} onChange={mockOnChange} />`
+* **Precondición:** El selector de fecha se visualiza inicialmente como "Empty".
+* **Datos de Entrada / Interacción:**
+  * Clic en la caja de la propiedad para desplegar el calendario interactivo.
+  * Simulación de clic sobre el elemento DOM del día `"15"`.
+* **Aserciones:**
+  * El mock de la función callback `mockOnChange` debe recibir un objeto de tipo Date que represente el día 15 del mes actual.
