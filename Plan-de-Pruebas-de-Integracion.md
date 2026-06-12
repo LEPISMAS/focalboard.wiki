@@ -4,11 +4,10 @@
 **Equipo:** LEPISMAS  
 **Asignatura:** Pruebas de Software  
 **Docente:** Ing. Robert Edison Arisaca Mamani  
-**Fecha:** 12/06/2026  
 
 | Versión | Autor(es)        | Descripción                                             | Fecha      |
 |---------|------------------|---------------------------------------------------------|------------|
-| 1.0     | Equipo LEPISMAS  | Versión inicial del plan de pruebas de integración      | 12/06/2026 |
+| 1.0     | Equipo LEPISMAS  | Versión inicial del plan de pruebas de integración      | 10/06/2026 |
 
 ---
 
@@ -43,9 +42,8 @@
    5.10. [INT-10: Frontend ↔ Backend — OctoClient ↔ API REST](#510-int-10-frontend--backend--octoclient--api-rest)  
 6. [Matriz de Trazabilidad](#6-matriz-de-trazabilidad)  
 7. [Riesgos y Mitigaciones](#7-riesgos-y-mitigaciones)  
-8. [Cronograma Propuesto](#8-cronograma-propuesto)  
-9. [Criterios de Aceptación](#9-criterios-de-aceptación)  
-10. [Conclusiones](#10-conclusiones)  
+8. [Criterios de Aceptación](#8-criterios-de-aceptación)  
+
 
 ---
 
@@ -444,23 +442,7 @@ La siguiente matriz vincula los requisitos funcionales (del catálogo de pruebas
 | R-06 | SQLite en memoria no refleja exactamente el comportamiento de PostgreSQL/MySQL      | Baja         | Bajo    | Se documenta esta limitación; pruebas con otros motores quedan fuera del alcance                            |
 
 ---
-
-## 8. Cronograma Propuesto
-
-| Fase                                              | Duración Estimada | Responsable      |
-|---------------------------------------------------|-------------------|------------------|
-| Revisión del plan y preparación del entorno        | 1 día             | Equipo LEPISMAS  |
-| Desarrollo de casos Nivel 1 (Store ↔ DB)           | 2 días            | Equipo LEPISMAS  |
-| Desarrollo de casos Nivel 2 (App ↔ Store)          | 2 días            | Equipo LEPISMAS  |
-| Desarrollo de casos Nivel 3 (API con servidor)     | 3 días            | Equipo LEPISMAS  |
-| Desarrollo de casos Nivel 4 (Cypress E2E)          | 2 días            | Equipo LEPISMAS  |
-| Ejecución y documentación de resultados            | 2 días            | Equipo LEPISMAS  |
-| Elaboración del informe final                      | 1 día             | Equipo LEPISMAS  |
-| **Total estimado**                                 | **13 días**       |                  |
-
----
-
-## 9. Criterios de Aceptación
+## 8. Criterios de Aceptación
 
 El plan de pruebas de integración se considerará ejecutado satisfactoriamente cuando se cumplan los siguientes criterios:
 
@@ -475,13 +457,3 @@ El plan de pruebas de integración se considerará ejecutado satisfactoriamente 
 5. **Regresión:** Ninguno de los defectos corregidos tras las pruebas unitarias ha reaparecido en las pruebas de integración.
 
 ---
-
-## 10. Conclusiones
-
-Este plan de pruebas de integración establece una estrategia sistemática para verificar que los módulos del sistema Focalboard —previamente validados de forma aislada mediante pruebas unitarias y funcionales— interactúen correctamente cuando operan en conjunto.
-
-Se identificaron **11 interfaces críticas** entre los componentes del sistema y se diseñaron **52 casos de prueba** distribuidos en 10 áreas funcionales, cubriendo desde la integración más básica (Store ↔ Base de Datos) hasta los flujos completos de usuario (Frontend ↔ Backend).
-
-El plan se apoya en la infraestructura de pruebas existente del proyecto (`server/integrationtests/`, Cypress E2E), lo que garantiza su viabilidad y reduce el esfuerzo de implementación. La estrategia incremental ascendente permite detectar defectos de integración en las capas más internas antes de escalar a flujos más complejos.
-
-La ejecución de este plan complementará los resultados de las pruebas unitarias (82.5% de éxito sobre 97 casos ejecutados) y las pruebas funcionales, proporcionando una visión integral de la calidad del sistema y una mayor confianza en su correcto funcionamiento como un todo integrado.
