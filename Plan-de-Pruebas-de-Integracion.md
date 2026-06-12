@@ -86,9 +86,9 @@ El plan abarca las siguientes integraciones del sistema Focalboard:
 
 | Documento / Recurso                                  | Ubicación                                                                 |
 |------------------------------------------------------|---------------------------------------------------------------------------|
-| Repositorio Focalboard (fork LEPISMAS)               | `https://github.com/MamaniLord/focalboard`                               |
-| Informe de Pruebas Unitarias — LEPISMAS              | Wiki del repositorio                                                      |
-| Informe de Casos de Pruebas Funcionales — LEPISMAS   | Wiki del repositorio                                                      |
+| Repositorio Focalboard (fork LEPISMAS)               | `https://github.com/LEPISMAS/focalboard`                               |
+| Informe de Pruebas Unitarias — LEPISMAS              | `https://docs.google.com/document/d/11oeDQnUAzDduQFGtq1jg2YKNQA5QcJQMvoiHiDHfaT8/edit?tab=t.0`                                                      |
+| Informe de Casos de Pruebas Funcionales — LEPISMAS   | `https://docs.google.com/document/d/1SXarRtJxsvR5xEQ9ShesrxM9i9yzglUg-dkJ1W25i-w/edit?tab=t.0`                                                     |
 | Documentación API Swagger                            | `server/swagger/docs/html/index.html`                                     |
 | Tests de integración existentes del proyecto         | `server/integrationtests/`                                                |
 | Tests Cypress E2E existentes                         | `webapp/cypress/integration/`                                             |
