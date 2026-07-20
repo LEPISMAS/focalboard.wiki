@@ -1,6 +1,6 @@
 ## Navegación de la Wiki
 
-- [Inicio](Home)
+- [01. Inicio](Home)
 
 ### Contexto del proyecto
 
