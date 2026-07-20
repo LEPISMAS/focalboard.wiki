@@ -24,10 +24,6 @@
 - [10. SonarQube Cloud y CI/CD](10.-Sonarqube)
 - [11. Pruebas no funcionales](11.-Diseño-de-Pruebas-no-Funcionales)
 
-### Gestión del proyecto
-
-- [Responsables y cronograma](Responsables-y-cronograma)
-- [Riesgos y consideraciones](Riesgos-y-consideraciones)
 
 ---
 
