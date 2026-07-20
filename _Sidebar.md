@@ -20,14 +20,15 @@
 
 ### Pruebas de integracion
 - [09. Plan de pruebas de integración](09.-Plan-de-Pruebas-de-Integracion)
+- [10. Informe de pruebas de integración](09.-Plan-de-Pruebas-de-Integracion)
 
 ### Pruebas de sistema
-- [10. Plan de pruebas de sistema](10.-Plan-de-Pruebas-de-Sistema)
-- [11. Informe de pruebas de sistema](11.-Informe-de-Pruebas-de-Sistema)
+- [11. Plan de pruebas de sistema](10.-Plan-de-Pruebas-de-Sistema)
+- [12. Informe de pruebas de sistema](11.-Informe-de-Pruebas-de-Sistema)
 
 ### Integración y calidad
-- [12. SonarQube Cloud y CI/CD](12.-Sonarqube)
-- [13. Pruebas no funcionales](13.-Diseño-de-Pruebas-no-Funcionales)
+- [13. SonarQube Cloud y CI/CD](12.-Sonarqube)
+- [14. Pruebas no funcionales](13.-Diseño-de-Pruebas-no-Funcionales)
 
 
 ---
