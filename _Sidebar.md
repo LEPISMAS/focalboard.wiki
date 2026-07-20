@@ -32,6 +32,7 @@
 
 - [13. SonarQube Cloud y CI/CD](13.-Sonarqube)
 - [14. Pruebas no funcionales](14.-Diseño-de-Pruebas-no-Funcionales)
+- [15. Guía de ejecución de pruebas](15.-Guia-de-Ejecucion-de-Pruebas)
 
 ---
 
